@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnlishPlay: English Learning Adventure</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-container">
+        <header>
+            <h1>LearnlishPlay</h1>
+            <div class="score-container">
+                <span>Score: </span>
+                <span id="score">0</span>
+            </div>
+            <div class="level-container">
+                <span>Level: </span>
+                <span id="level">1</span>
+            </div>
+        </header>
+
+        <div class="game-screen">
+            <div id="start-screen" class="screen active">
+                <h2>Welcome to LearnlishPlay!</h2>
+                <p>Improve your English vocabulary and sentence formation skills</p>
+                <div class="game-modes">
+                    <button id="vocab-mode" class="mode-btn">Vocabulary Challenge</button>
+                    <button id="sentence-mode" class="mode-btn">Sentence Formation</button>
+                </div>
+            </div>
+
+            <div id="vocab-screen" class="screen">
+                <div class="game-area">
+                    <div id="word-display"></div>
+                    <div id="options-container"></div>
+                </div>
+            </div>
+
+            <div id="sentence-screen" class="screen">
+                <div class="game-area">
+                    <div id="sentence-prompt"></div>
+                    <div id="word-bank"></div>
+                    <div id="sentence-builder"></div>
+                    <button id="check-sentence" class="action-btn">Check Sentence</button>
+                </div>
+            </div>
+
+            <div id="result-screen" class="screen">
+                <h2 id="result-title">Great Job!</h2>
+                <p id="result-message">You've completed the challenge!</p>
+                <div id="result-stats">
+                    <p>Score: <span id="final-score">0</span></p>
+                    <p>Correct Answers: <span id="correct-answers">0</span></p>
+                </div>
+                <button id="play-again" class="action-btn">Play Again</button>
+                <button id="back-to-menu" class="action-btn">Back to Menu</button>
+            </div>
+        </div>
+
+        <footer>
+            <button id="help-btn" class="footer-btn">Help</button>
+            <button id="settings-btn" class="footer-btn">Settings</button>
+        </footer>
+    </div>
+
+    <div id="help-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>How to Play</h2>
+            <h3>Vocabulary Challenge</h3>
+            <p>Select the correct meaning of the displayed word from the options provided.</p>
+            <h3>Sentence Formation</h3>
+            <p>Arrange the words to form a grammatically correct and meaningful sentence.</p>
+        </div>
+    </div>
+
+    <div id="settings-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Settings</h2>
+            <div class="setting-option">
+                <label for="difficulty">Difficulty Level:</label>
+                <select id="difficulty">
+                    <option value="easy">Easy</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="hard">Hard</option>
+                    <option value="expert">Expert</option>
+                    <option value="master">Master</option>
+                </select>
+            </div>
+            <div class="setting-option">
+                <label for="sound-toggle">Sound:</label>
+                <input type="checkbox" id="sound-toggle" checked>
+            </div>
+            <button id="save-settings" class="action-btn">Save Settings</button>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
